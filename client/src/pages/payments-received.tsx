@@ -1229,34 +1229,41 @@ export default function PaymentsReceived() {
                   </div>
                 ) : selectedPayment ? (
                   <div className="flex flex-col divide-y divide-slate-100 bg-white">
-                    {paginatedItems.map((payment) => (
-                      <div 
-                        key={payment.id} 
-                        className={`p-3 cursor-pointer hover:bg-slate-50 transition-colors ${selectedPayment?.id === payment.id ? 'bg-blue-50/50' : ''}`}
-                        onClick={() => handlePaymentClick(payment)}
-                      >
-                        <div className="flex items-center justify-between mb-1">
-                          <div className="flex items-center gap-2">
-                            <Checkbox 
-                              className="h-4 w-4 rounded border-slate-300" 
-                              checked={selectedPayments.includes(payment.id)}
-                              onClick={(e) => toggleSelectPayment(payment.id, e)}
-                            />
-                            <span className="font-medium text-slate-900 text-sm">{payment.customerName}</span>
+                        {paginatedItems.map((payment: any) => (
+                          <div 
+                            key={payment.id} 
+                            className={`p-3 cursor-pointer hover:bg-slate-50 transition-colors border-b border-slate-100 ${selectedPayment?.id === payment.id ? 'bg-blue-50/50' : ''}`}
+                            onClick={() => handlePaymentClick(payment)}
+                          >
+                            <div className="flex items-center justify-between mb-1">
+                              <div className="flex items-center gap-2">
+                                <Checkbox 
+                                  className="h-4 w-4 rounded border-slate-300" 
+                                  checked={selectedPayments.includes(payment.id)}
+                                  onCheckedChange={(checked) => {
+                                    if (checked) {
+                                      setSelectedPayments(prev => [...prev, payment.id]);
+                                    } else {
+                                      setSelectedPayments(prev => prev.filter(i => i !== payment.id));
+                                    }
+                                  }}
+                                  onClick={(e) => e.stopPropagation()}
+                                />
+                                <span className="font-medium text-slate-900 text-sm">{payment.customerName}</span>
+                              </div>
+                              <span className="font-semibold text-slate-900 text-sm">{formatCurrency(payment.amount)}</span>
+                            </div>
+                            <div className="flex items-center gap-2 pl-6 text-xs text-slate-500 mb-1">
+                              <span>{payment.paymentNumber}</span>
+                              <span>•</span>
+                              <span>{formatDate(payment.date)}</span>
+                            </div>
+                            <div className="flex items-center gap-2 pl-6">
+                              <span className="text-[10px] font-bold text-green-600 uppercase tracking-wider">{payment.status}</span>
+                              <span className="text-[11px] text-slate-400">{payment.mode}</span>
+                            </div>
                           </div>
-                          <span className="font-semibold text-slate-900 text-sm">{formatCurrency(payment.amount)}</span>
-                        </div>
-                        <div className="flex items-center gap-2 pl-6 text-xs text-slate-500 mb-1">
-                          <span>{payment.paymentNumber}</span>
-                          <span>•</span>
-                          <span>{formatDate(payment.date)}</span>
-                        </div>
-                        <div className="flex items-center gap-2 pl-6">
-                          <span className="text-[10px] font-bold text-green-600 uppercase tracking-wider">{payment.status}</span>
-                          <span className="text-[11px] text-slate-400">{payment.mode}</span>
-                        </div>
-                      </div>
-                    ))}
+                        ))}
                   </div>
                 ) : (
                   <>
@@ -1276,7 +1283,7 @@ export default function PaymentsReceived() {
                         </TableRow>
                       </TableHeader>
                       <TableBody>
-                        {paginatedItems.map((payment) => (
+                        {paginatedItems.map((payment: any) => (
                           <TableRow
                             key={payment.id}
                             onClick={() => handlePaymentClick(payment)}
@@ -1286,7 +1293,13 @@ export default function PaymentsReceived() {
                             <TableCell onClick={(e) => e.stopPropagation()}>
                               <Checkbox
                                 checked={selectedPayments.includes(payment.id)}
-                                onClick={(e) => toggleSelectPayment(payment.id, e)}
+                                onCheckedChange={(checked) => {
+                                  if (checked) {
+                                    setSelectedPayments(prev => [...prev, payment.id]);
+                                  } else {
+                                    setSelectedPayments(prev => prev.filter(i => i !== payment.id));
+                                  }
+                                }}
                               />
                             </TableCell>
                             <TableCell className="text-sm">{formatDate(payment.date)}</TableCell>
