@@ -690,9 +690,9 @@ export default function Expenses() {
     <div className="flex h-[calc(100vh-80px)] animate-in fade-in duration-300">
       <ResizablePanelGroup direction="horizontal" className="h-full w-full" autoSaveId="expenses-layout">
         <ResizablePanel
-          defaultSize={selectedExpense ? 30 : 100}
+          defaultSize={selectedExpense ? 25 : 100}
           minSize={20}
-          className="flex flex-col overflow-hidden bg-white"
+          className="flex flex-col overflow-hidden bg-white border-r border-slate-200"
         >
           {/* Left side - Expense List */}
           <div className="flex-1 flex flex-col h-full overflow-hidden">
@@ -862,38 +862,73 @@ export default function Expenses() {
                         </div>
                       ) : (
                         <table className="w-full">
-                          <thead className="bg-muted/30 sticky top-0 z-10">
-                            <tr className="text-left text-xs uppercase text-muted-foreground">
-                              <th className="p-3 w-10">
-                                <Checkbox data-testid="checkbox-select-all" />
-                              </th>
-                              <th className="p-3">Date</th>
-                              <th className="p-3">Expense Account</th>
-                              <th className="p-3">Vendor Name</th>
-                              <th className="p-3">Paid Through</th>
-                              <th className="p-3">Customer Name</th>
-                              <th className="p-3 text-right">Amount</th>
+                          <thead className="bg-slate-50/50 sticky top-0 z-10 border-b border-slate-100">
+                            <tr className="text-left text-[11px] uppercase text-slate-500 font-bold tracking-wider">
+                              {selectedExpense ? (
+                                <th className="px-4 py-3">All Expenses <ChevronDown className="inline h-3 w-3 ml-1" /></th>
+                              ) : (
+                                <>
+                                  <th className="p-3 w-10">
+                                    <Checkbox data-testid="checkbox-select-all" />
+                                  </th>
+                                  <th className="p-3">Date</th>
+                                  <th className="p-3">Expense Account</th>
+                                  <th className="p-3">Vendor Name</th>
+                                  <th className="p-3">Paid Through</th>
+                                  <th className="p-3">Customer Name</th>
+                                  <th className="p-3 text-right">Amount</th>
+                                </>
+                              )}
                             </tr>
                           </thead>
                           <tbody>
                             {paginatedItems.map((expense) => (
                               <tr
                                 key={expense.id}
-                                className={`border-b border-border/40 hover-elevate cursor-pointer ${selectedExpense?.id === expense.id ? 'bg-primary/5' : ''}`}
+                                className={`border-b border-slate-100 hover:bg-slate-50 transition-colors cursor-pointer ${selectedExpense?.id === expense.id ? 'bg-[#F3F4FB]' : ''}`}
                                 onClick={() => handleExpenseClick(expense)}
                                 data-testid={`row-expense-${expense.id}`}
                               >
-                                <td className="p-3" onClick={(e) => e.stopPropagation()}>
-                                  <Checkbox data-testid={`checkbox-expense-${expense.id}`} />
-                                </td>
-                                <td className="p-3 text-sm">{expense.date}</td>
-                                <td className="p-3 text-sm">{expense.expenseAccount}</td>
-                                <td className="p-3 text-sm">{expense.vendorName || '-'}</td>
-                                <td className="p-3 text-sm">{expense.paidThrough || '-'}</td>
-                                <td className="p-3 text-sm">{expense.customerName || '-'}</td>
-                                <td className="p-3 text-sm text-right font-medium">
-                                  {formatCurrency(expense.amount)}
-                                </td>
+                                {selectedExpense ? (
+                                  <td className="p-3">
+                                    <div className="flex items-center justify-between w-full">
+                                      <div className="flex items-center gap-3">
+                                        <Checkbox 
+                                          data-testid={`checkbox-expense-${expense.id}`} 
+                                          onClick={(e) => e.stopPropagation()}
+                                          className="rounded-[4px] border-slate-300"
+                                        />
+                                        <div className="flex flex-col gap-0.5">
+                                          <span className="text-[14px] font-semibold text-[#334155] leading-tight">
+                                            {expense.expenseAccount}
+                                          </span>
+                                          <div className="flex items-center gap-1.5 text-[12px] text-slate-500 font-medium">
+                                            <span>{expense.date ? format(new Date(expense.date), 'dd/MM/yyyy') : '-'}</span>
+                                            <span className="text-slate-300">•</span>
+                                            <span>{expense.vendorName || '-'}</span>
+                                          </div>
+                                        </div>
+                                      </div>
+                                      <span className="text-[14px] font-semibold text-[#1e293b]">
+                                        {formatCurrency(expense.amount)}
+                                      </span>
+                                    </div>
+                                  </td>
+                                ) : (
+                                  <>
+                                    <td className="p-3" onClick={(e) => e.stopPropagation()}>
+                                      <Checkbox data-testid={`checkbox-expense-${expense.id}`} />
+                                    </td>
+                                    <td className="p-3 text-sm">{expense.date}</td>
+                                    <td className="p-3 text-sm font-medium">{expense.expenseAccount}</td>
+                                    <td className="p-3 text-sm">{expense.vendorName || '-'}</td>
+                                    <td className="p-3 text-sm">{expense.paidThrough || '-'}</td>
+                                    <td className="p-3 text-sm">{expense.customerName || '-'}</td>
+                                    <td className="p-3 text-sm text-right font-semibold">
+                                      {formatCurrency(expense.amount)}
+                                    </td>
+                                  </>
+                                )}
                               </tr>
                             ))}
                           </tbody>
@@ -916,11 +951,10 @@ export default function Expenses() {
           </div>
         </ResizablePanel>
 
-        {/* Right side - Expense Detail Panel */}
         {selectedExpense && (
           <>
-            <ResizableHandle withHandle className="w-1 bg-slate-200 hover:bg-blue-400 hover:w-1.5 transition-all cursor-col-resize" />
-            <ResizablePanel defaultSize={70} minSize={30} className="bg-white">
+            <ResizableHandle withHandle className="w-[1px] bg-slate-200 hover:bg-blue-400 transition-colors" />
+            <ResizablePanel defaultSize={75} minSize={40} className="bg-white">
               <ExpenseDetailPanel
                 expense={selectedExpense}
                 onClose={handleClosePanel}
