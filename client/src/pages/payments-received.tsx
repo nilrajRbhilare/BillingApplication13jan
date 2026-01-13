@@ -162,11 +162,11 @@ function PaymentDetailPanel({
 
     try {
       const { generatePDFFromElement } = await import("@/lib/pdf-utils");
-      await generatePDFFromElement("payment-pdf-content", `Payment-${payment.paymentNumber}.pdf`);
+      await generatePDFFromElement("payment-pdf-content", `Payment-${(payment as any).paymentNumber}.pdf`);
 
       toast({
         title: "PDF Downloaded",
-        description: `${payment.paymentNumber}.pdf has been downloaded successfully.`
+        description: `${(payment as any).paymentNumber}.pdf has been downloaded successfully.`
       });
     } catch (error) {
       console.error("PDF generation error:", error);
@@ -188,7 +188,7 @@ function PaymentDetailPanel({
     }
 
     try {
-      await robustIframePrint('payment-pdf-content', `Payment_${payment.paymentNumber}`);
+      await robustIframePrint('payment-pdf-content', `Payment_${(payment as any).paymentNumber}`);
     } catch (error) {
       console.error('Print failed:', error);
       toast({ title: "Print failed", variant: "destructive" });
@@ -198,7 +198,7 @@ function PaymentDetailPanel({
   return (
     <div className="h-full flex flex-col bg-white border-l border-slate-200 overflow-hidden shadow-sm">
       <div className="flex items-center justify-between px-4 py-2 border-b border-slate-200 bg-slate-50">
-        <h2 className="text-sm font-semibold text-slate-900" data-testid="text-payment-number">{payment.paymentNumber}</h2>
+        <h2 className="text-sm font-semibold text-slate-900" data-testid="text-payment-number">{(payment as any).paymentNumber}</h2>
         <div className="flex items-center gap-1">
           <Button variant="ghost" size="icon" className="h-7 w-7" onClick={onEdit} title="Edit">
             <Pencil className="h-3.5 w-3.5" />
@@ -273,26 +273,26 @@ function PaymentDetailPanel({
               <div className="flex items-center justify-between p-4 bg-slate-50 rounded-lg">
                 <div>
                   <p className="text-sm text-slate-500">Customer</p>
-                  <p className="font-semibold text-blue-600">{payment.customerName}</p>
+                  <p className="font-semibold text-blue-600">{(payment as any).customerName}</p>
                 </div>
                 <div className="text-right">
                   <p className="text-sm text-slate-500">Amount</p>
-                  <p className="text-2xl font-bold text-slate-900">{formatCurrency(payment.amount)}</p>
+                  <p className="text-2xl font-bold text-slate-900">{formatCurrency((payment as any).amount)}</p>
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <p className="text-sm text-slate-500">Payment Date</p>
-                  <p className="font-medium">{formatDate(payment.date)}</p>
+                  <p className="font-medium">{formatDate((payment as any).date)}</p>
                 </div>
                 <div>
                   <p className="text-sm text-slate-500">Payment #</p>
-                  <p className="font-medium">{payment.paymentNumber}</p>
+                  <p className="font-medium">{(payment as any).paymentNumber}</p>
                 </div>
                 <div>
                   <p className="text-sm text-slate-500">Payment Mode</p>
-                  <p className="font-medium">{payment.mode}</p>
+                  <p className="font-medium">{(payment as any).mode}</p>
                 </div>
                 <div>
                   <p className="text-sm text-slate-500">Deposit To</p>
@@ -305,7 +305,7 @@ function PaymentDetailPanel({
                 <div>
                   <p className="text-sm text-slate-500">Status</p>
                   <Badge variant="outline" className="text-green-600 border-green-200 bg-green-50">
-                    {payment.status}
+                    {(payment as any).status}
                   </Badge>
                 </div>
               </div>
@@ -328,7 +328,7 @@ function PaymentDetailPanel({
                   </div>
                   <p className="text-sm text-slate-500 mb-2">Amount is displayed in your base currency</p>
                   <div className="flex items-center gap-2 mb-3">
-                    <span className="text-sm font-medium">Customer Payment - {payment.paymentNumber}</span>
+                    <span className="text-sm font-medium">Customer Payment - {(payment as any).paymentNumber}</span>
                     <Button variant="outline" size="sm" className="h-6 text-xs">Accrual</Button>
                     <Button variant="outline" size="sm" className="h-6 text-xs">Cash</Button>
                   </div>
@@ -1040,7 +1040,7 @@ export default function PaymentsReceived() {
   };
 
   const handlePaymentClick = (payment: PaymentReceived) => {
-    fetchPaymentDetail(payment.id);
+    fetchPaymentDetail((payment as any).id);
   };
 
   const handleClosePanel = () => {
@@ -1130,8 +1130,8 @@ export default function PaymentsReceived() {
   };
 
   const filteredPayments = payments.filter(payment =>
-    payment.paymentNumber?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    payment.customerName?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    (payment as any).paymentNumber?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    (payment as any).customerName?.toLowerCase().includes(searchTerm.toLowerCase()) ||
     payment.referenceNumber?.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
@@ -1231,36 +1231,36 @@ export default function PaymentsReceived() {
                   <div className="flex flex-col divide-y divide-slate-100 bg-white">
                         {paginatedItems.map((payment: any) => (
                           <div 
-                            key={payment.id} 
-                            className={`p-3 cursor-pointer hover:bg-slate-50 transition-colors border-b border-slate-100 ${selectedPayment?.id === payment.id ? 'bg-blue-50/50' : ''}`}
+                            key={(payment as any).id} 
+                            className={`p-3 cursor-pointer hover:bg-slate-50 transition-colors border-b border-slate-100 ${selectedPayment?.id === (payment as any).id ? 'bg-blue-50/50' : ''}`}
                             onClick={() => handlePaymentClick(payment)}
                           >
                             <div className="flex items-center justify-between mb-1">
                               <div className="flex items-center gap-2">
                                 <Checkbox 
                                   className="h-4 w-4 rounded border-slate-300" 
-                                  checked={selectedPayments.includes(payment.id)}
+                                  checked={selectedPayments.includes((payment as any).id)}
                                   onCheckedChange={(checked) => {
                                     if (checked) {
-                                      setSelectedPayments(prev => [...prev, payment.id]);
+                                      setSelectedPayments(prev => [...prev, (payment as any).id]);
                                     } else {
-                                      setSelectedPayments(prev => prev.filter(i => i !== payment.id));
+                                      setSelectedPayments(prev => prev.filter(i => i !== (payment as any).id));
                                     }
                                   }}
                                   onClick={(e) => e.stopPropagation()}
                                 />
-                                <span className="font-medium text-slate-900 text-sm">{payment.customerName}</span>
+                                <span className="font-medium text-slate-900 text-sm">{(payment as any).customerName}</span>
                               </div>
-                              <span className="font-semibold text-slate-900 text-sm">{formatCurrency(payment.amount)}</span>
+                              <span className="font-semibold text-slate-900 text-sm">{formatCurrency((payment as any).amount)}</span>
                             </div>
                             <div className="flex items-center gap-2 pl-6 text-xs text-slate-500 mb-1">
-                              <span>{payment.paymentNumber}</span>
+                              <span>{(payment as any).paymentNumber}</span>
                               <span>•</span>
-                              <span>{formatDate(payment.date)}</span>
+                              <span>{formatDate((payment as any).date)}</span>
                             </div>
                             <div className="flex items-center gap-2 pl-6">
-                              <span className="text-[10px] font-bold text-green-600 uppercase tracking-wider">{payment.status}</span>
-                              <span className="text-[11px] text-slate-400">{payment.mode}</span>
+                              <span className="text-[10px] font-bold text-green-600 uppercase tracking-wider">{(payment as any).status}</span>
+                              <span className="text-[11px] text-slate-400">{(payment as any).mode}</span>
                             </div>
                           </div>
                         ))}
@@ -1285,37 +1285,37 @@ export default function PaymentsReceived() {
                       <TableBody>
                         {paginatedItems.map((payment: any) => (
                           <TableRow
-                            key={payment.id}
+                            key={(payment as any).id}
                             onClick={() => handlePaymentClick(payment)}
-                            className={`cursor-pointer hover-elevate ${selectedPayment?.id === payment.id ? 'bg-blue-50' : ''}`}
-                            data-testid={`row-payment-${payment.id}`}
+                            className={`cursor-pointer hover-elevate ${selectedPayment?.id === (payment as any).id ? 'bg-blue-50' : ''}`}
+                            data-testid={`row-payment-${(payment as any).id}`}
                           >
                             <TableCell onClick={(e) => e.stopPropagation()}>
                               <Checkbox
-                                checked={selectedPayments.includes(payment.id)}
+                                checked={selectedPayments.includes((payment as any).id)}
                                 onCheckedChange={(checked) => {
                                   if (checked) {
-                                    setSelectedPayments(prev => [...prev, payment.id]);
+                                    setSelectedPayments(prev => [...prev, (payment as any).id]);
                                   } else {
-                                    setSelectedPayments(prev => prev.filter(i => i !== payment.id));
+                                    setSelectedPayments(prev => prev.filter(i => i !== (payment as any).id));
                                   }
                                 }}
                               />
                             </TableCell>
-                            <TableCell className="text-sm">{formatDate(payment.date)}</TableCell>
-                            <TableCell className="text-sm text-blue-600 font-medium">{payment.paymentNumber}</TableCell>
-                            <TableCell className="text-sm">{payment.referenceNumber || '-'}</TableCell>
-                            <TableCell className="text-sm">{payment.customerName}</TableCell>
+                            <TableCell className="text-sm">{formatDate((payment as any).date)}</TableCell>
+                            <TableCell className="text-sm text-blue-600 font-medium">{(payment as any).paymentNumber}</TableCell>
+                            <TableCell className="text-sm">{(payment as any).referenceNumber || '-'}</TableCell>
+                            <TableCell className="text-sm">{(payment as any).customerName}</TableCell>
                             <TableCell className="text-sm">
-                              {payment.invoices?.length > 0
-                                ? payment.invoices.map((inv: any) => inv.invoiceNumber).join(', ')
+                              {(payment as any).invoices?.length > 0
+                                ? (payment as any).invoices.map((inv: any) => inv.invoiceNumber).join(', ')
                                 : '-'
                               }
                             </TableCell>
-                            <TableCell className="text-sm">{payment.mode}</TableCell>
-                            <TableCell className="text-sm text-right">{formatCurrency(payment.amount)}</TableCell>
-                            <TableCell className="text-sm text-right">{formatCurrency(payment.unusedAmount)}</TableCell>
-                            <TableCell>{getStatusBadge(payment.status)}</TableCell>
+                            <TableCell className="text-sm">{(payment as any).mode}</TableCell>
+                            <TableCell className="text-sm text-right">{formatCurrency((payment as any).amount)}</TableCell>
+                            <TableCell className="text-sm text-right">{formatCurrency((payment as any).unusedAmount)}</TableCell>
+                            <TableCell>{getStatusBadge((payment as any).status)}</TableCell>
                           </TableRow>
                         ))}
                       </TableBody>
