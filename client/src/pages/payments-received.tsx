@@ -196,92 +196,65 @@ function PaymentDetailPanel({
   };
 
   return (
-    <div className="h-full flex flex-col bg-white border-l border-slate-200 overflow-hidden">
-
-
-      <div className="flex items-center justify-between px-4 py-3 border-b border-slate-200 bg-slate-50">
-        <h2 className="text-lg font-semibold text-slate-900" data-testid="text-payment-number">{payment.paymentNumber}</h2>
+    <div className="h-full flex flex-col bg-white border-l border-slate-200 overflow-hidden shadow-sm">
+      <div className="flex items-center justify-between px-4 py-2 border-b border-slate-200 bg-slate-50">
+        <h2 className="text-sm font-semibold text-slate-900" data-testid="text-payment-number">{payment.paymentNumber}</h2>
         <div className="flex items-center gap-1">
-          <Button variant="ghost" size="icon" className="h-8 w-8" onClick={handleDownloadPDF} title="Download PDF">
-            <Download className="h-4 w-4" />
+          <Button variant="ghost" size="icon" className="h-7 w-7" onClick={onEdit} title="Edit">
+            <Pencil className="h-3.5 w-3.5" />
           </Button>
-          <Button variant="ghost" size="icon" className="h-8 w-8" onClick={handlePrint} title="Print Receipt">
-            <Printer className="h-4 w-4" />
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" size="icon" className="h-7 w-7">
+                <Send className="h-3.5 w-3.5" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+              <DropdownMenuItem>Send via Email</DropdownMenuItem>
+              <DropdownMenuItem>Send via SMS</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" size="icon" className="h-7 w-7">
+                <FileText className="h-3.5 w-3.5" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+              <DropdownMenuItem onClick={handleDownloadPDF}>
+                <Download className="mr-2 h-4 w-4" /> Download PDF
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={handlePrint}>
+                <Printer className="mr-2 h-4 w-4" /> Print
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+          <Button variant="ghost" size="icon" className="h-7 w-7" onClick={onRefund} title="Refund">
+            <RefreshCw className="h-3.5 w-3.5" />
           </Button>
-          <Button
-            variant="ghost"
-            size="icon"
-            className={`h-8 w-8 ${showPdfView ? 'bg-blue-100 text-blue-600' : ''}`}
-            onClick={() => setShowPdfView(!showPdfView)}
-            title="Toggle PDF View"
-          >
-            <Eye className="h-4 w-4" />
-          </Button>
-          <Button variant="ghost" size="icon" className="h-8 w-8" onClick={onClose} data-testid="button-close-panel">
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" size="icon" className="h-7 w-7">
+                <MoreHorizontal className="h-3.5 w-3.5" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem className="text-red-600" onClick={onDelete}>
+                <Trash2 className="mr-2 h-4 w-4" /> Delete
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+          <div className="w-px h-4 bg-slate-200 mx-1" />
+          <Button variant="ghost" size="icon" className="h-7 w-7" onClick={onClose} data-testid="button-close-panel">
             <X className="h-4 w-4" />
           </Button>
         </div>
       </div>
 
-      <div className="flex items-center gap-2 px-4 py-2 border-b border-slate-200 overflow-x-auto bg-white">
-        <Button variant="ghost" size="sm" className="h-8 gap-1.5" onClick={onEdit} data-testid="button-edit-payment">
-          <Pencil className="h-3.5 w-3.5" />
-          Edit
-        </Button>
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="sm" className="h-8 gap-1.5">
-              <Send className="h-3.5 w-3.5" />
-              Send
-              <ChevronDown className="h-3 w-3" />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent>
-            <DropdownMenuItem>Send via Email</DropdownMenuItem>
-            <DropdownMenuItem>Send via SMS</DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="sm" className="h-8 gap-1.5">
-              <FileText className="h-3.5 w-3.5" />
-              PDF/Print
-              <ChevronDown className="h-3 w-3" />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent>
-            <DropdownMenuItem onClick={handleDownloadPDF}>
-              <Download className="mr-2 h-4 w-4" /> Download PDF
-            </DropdownMenuItem>
-            <DropdownMenuItem onClick={handlePrint}>
-              <Printer className="mr-2 h-4 w-4" /> Print
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-        <Button variant="ghost" size="sm" className="h-8 gap-1.5" onClick={onRefund}>
-          <RefreshCw className="h-3.5 w-3.5" />
-          Refund
-        </Button>
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="sm" className="h-8 gap-1.5" data-testid="button-more-actions">
-              <MoreHorizontal className="h-3.5 w-3.5" />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <DropdownMenuSeparator />
-            <DropdownMenuItem className="text-red-600" onClick={onDelete}>
-              <Trash2 className="mr-2 h-4 w-4" />
-              Delete
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      </div>
-
-      <div className="px-4 py-3 border-b border-slate-200 flex items-center justify-end">
+      <div className="flex items-center justify-end px-4 py-2 border-b border-slate-200 bg-white">
         <div className="flex items-center gap-2">
-          <Label htmlFor="pdf-view" className="text-sm text-slate-500">Show PDF View</Label>
-          <Switch id="pdf-view" checked={showPdfView} onCheckedChange={setShowPdfView} />
+          <Label htmlFor="pdf-view" className="text-xs text-slate-500 font-medium">Show PDF View</Label>
+          <Switch id="pdf-view" checked={showPdfView} onCheckedChange={setShowPdfView} className="scale-75" />
         </div>
       </div>
 
@@ -1253,6 +1226,37 @@ export default function PaymentsReceived() {
                         <Plus className="h-4 w-4" /> Record Payment
                       </Button>
                     )}
+                  </div>
+                ) : selectedPayment ? (
+                  <div className="flex flex-col divide-y divide-slate-100 bg-white">
+                    {paginatedItems.map((payment) => (
+                      <div 
+                        key={payment.id} 
+                        className={`p-3 cursor-pointer hover:bg-slate-50 transition-colors ${selectedPayment?.id === payment.id ? 'bg-blue-50/50' : ''}`}
+                        onClick={() => handlePaymentClick(payment)}
+                      >
+                        <div className="flex items-center justify-between mb-1">
+                          <div className="flex items-center gap-2">
+                            <Checkbox 
+                              className="h-4 w-4 rounded border-slate-300" 
+                              checked={selectedPayments.includes(payment.id)}
+                              onClick={(e) => toggleSelectPayment(payment.id, e)}
+                            />
+                            <span className="font-medium text-slate-900 text-sm">{payment.customerName}</span>
+                          </div>
+                          <span className="font-semibold text-slate-900 text-sm">{formatCurrency(payment.amount)}</span>
+                        </div>
+                        <div className="flex items-center gap-2 pl-6 text-xs text-slate-500 mb-1">
+                          <span>{payment.paymentNumber}</span>
+                          <span>•</span>
+                          <span>{formatDate(payment.date)}</span>
+                        </div>
+                        <div className="flex items-center gap-2 pl-6">
+                          <span className="text-[10px] font-bold text-green-600 uppercase tracking-wider">{payment.status}</span>
+                          <span className="text-[11px] text-slate-400">{payment.mode}</span>
+                        </div>
+                      </div>
+                    ))}
                   </div>
                 ) : (
                   <>
