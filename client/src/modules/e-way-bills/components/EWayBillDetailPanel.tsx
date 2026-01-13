@@ -197,14 +197,14 @@ export default function EWayBillDetailPanel({ ewayBill, onClose, onEdit, onDelet
                         <p className="text-[11px] text-slate-500">Based on Invoice: {ewayBill.invoiceNumber}</p>
                       </td>
                       <td className="py-4 text-right text-slate-600">1.00</td>
-                      <td className="py-4 text-right text-slate-600">{ewayBill.totalValue.toFixed(2)}</td>
-                      <td className="py-4 text-right text-slate-900 font-medium">{ewayBill.totalValue.toFixed(2)}</td>
+                      <td className="py-4 text-right text-slate-600">{ewayBill.totalValue?.toFixed(2) || '0.00'}</td>
+                      <td className="py-4 text-right text-slate-900 font-medium">{ewayBill.totalValue?.toFixed(2) || '0.00'}</td>
                     </tr>
                   </tbody>
                   <tfoot>
                     <tr className="font-bold bg-slate-50/50">
                       <td colSpan={2} className="py-3 px-3">Total Value</td>
-                      <td colSpan={2} className="py-3 px-3 text-right text-indigo-600 text-base">{formatCurrency(ewayBill.totalValue)}</td>
+                      <td colSpan={2} className="py-3 px-3 text-right text-indigo-600 text-base">{formatCurrency(ewayBill.totalValue || 0)}</td>
                     </tr>
                   </tfoot>
                 </table>
